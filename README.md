@@ -1,4 +1,4 @@
-# Aqion VoiceAgentBuilder
+# Aqion AIVoiceAgentBuilder
 
 A reusable AqionLabs studio for preparing client-branded, multilingual AqionVOX demos. It preserves the mobile voice-agent and live-dashboard experience of the original ECcallingAgent template while removing all EthikCorp, Vapi and Supabase dependencies.
 
