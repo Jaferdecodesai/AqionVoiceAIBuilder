@@ -1,6 +1,6 @@
 ---
 name: Feature request
-about: Suggest a change to Aqion VoiceAgentBuilder
+about: Suggest a change to Aqion VoiceAgent AI
 title: ""
 labels: ""
 assignees: ""

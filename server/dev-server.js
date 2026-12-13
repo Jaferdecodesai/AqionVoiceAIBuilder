@@ -64,7 +64,7 @@ async function firecrawl(url) {
 }
 
 async function directScrape(url) {
-  const response = await fetch(url, { headers: { "User-Agent": "AqionVoiceAgentBuilder/1.0 (+https://aqionlabs.com)", Accept: "text/html,application/xhtml+xml" }, redirect: "manual", signal: AbortSignal.timeout(15000) });
+  const response = await fetch(url, { headers: { "User-Agent": "AqionVoiceAgentAI/1.0 (+https://aqionlabs.com)", Accept: "text/html,application/xhtml+xml" }, redirect: "manual", signal: AbortSignal.timeout(15000) });
   if (response.status >= 300 && response.status < 400) throw new Error("Source redirected; use the final public URL.");
   if (!response.ok) throw new Error(`Source returned ${response.status}`);
   const type = response.headers.get("content-type") || "";
@@ -147,7 +147,7 @@ app.post("/api/retell/web-call", async (request, response) => {
     const apiKey = String(request.body?.apiKey || process.env.RETELL_API_KEY || "").trim();
     const agentId = String(request.body?.agentId || process.env.RETELL_AGENT_ID || "").trim();
     if (!apiKey || !agentId) return response.status(400).json({ ok: false, error: "A Retell API key and agent ID are required." });
-    const result = await retellFetch("/v2/create-web-call", apiKey, { method: "POST", body: JSON.stringify({ agent_id: agentId, metadata: { source: "Aqion VoiceAgentBuilder", language: String(request.body?.language || ""), browserSessionId: String(request.body?.browserSessionId || "") } }) });
+    const result = await retellFetch("/v2/create-web-call", apiKey, { method: "POST", body: JSON.stringify({ agent_id: agentId, metadata: { source: "Aqion VoiceAgent AI", language: String(request.body?.language || ""), browserSessionId: String(request.body?.browserSessionId || "") } }) });
     response.json({ ok: true, accessToken: result.access_token, callId: result.call_id, agentId });
   } catch (error) { apiError(response, error, 502); }
 });
@@ -202,4 +202,4 @@ app.post("/api/email-updates", async (request, response) => {
 if (isProduction) { const dist = path.join(root, "dist"); app.use(express.static(dist)); app.get(/.*/, (_request, response) => response.sendFile(path.join(dist, "index.html"))); }
 else { const vite = await createViteServer({ root, server: { middlewareMode: true, host: "0.0.0.0", hmr: { port: hmrPort } }, appType: "spa" }); app.use(vite.middlewares); }
 
-app.listen(port, "0.0.0.0", () => console.log(`Aqion VoiceAgentBuilder running at http://localhost:${port}/`));
+app.listen(port, "0.0.0.0", () => console.log(`Aqion VoiceAgent AI running at http://localhost:${port}/`));

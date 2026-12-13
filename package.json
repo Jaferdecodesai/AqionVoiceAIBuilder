@@ -1,5 +1,5 @@
 {
-  "name": "aqion-voice-agent-builder",
+  "name": "aqion-voice-agent-ai",
   "version": "1.0.0",
   "private": true,
   "license": "MIT",
@@ -8,10 +8,10 @@
   "homepage": "https://aqionlabs.ai",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Jaferdecodesai/AqionVoiceAIBuilder.git"
+    "url": "git+https://github.com/Jaferdecodesai/AqionVoiceAgentAI.git"
   },
   "bugs": {
-    "url": "https://github.com/Jaferdecodesai/AqionVoiceAIBuilder/issues"
+    "url": "https://github.com/Jaferdecodesai/AqionVoiceAgentAI/issues"
   },
   "keywords": [
     "voice-ai",

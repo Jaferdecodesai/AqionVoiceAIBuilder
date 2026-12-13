@@ -1,12 +1,12 @@
-# Aqion VoiceAgentBuilder
+# Aqion VoiceAgent AI
 
-Prepare a client-branded AqionVOX voice demo, place a live Retell web call, and review transcripts and leads in the browser.
+Open Source tool to prepare a client-branded AqionVOX voice demo, place a live Retell web call, and review transcripts and leads in the browser.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 ## Overview
 
-Aqion VoiceAgentBuilder is a studio for assembling a client-specific voice demo without a database. You enter the client's public pages and knowledge, brand the page, and attach one [Retell](https://www.retellai.com/) agent ID per language. Callers use a phone-style panel. Transcripts, call records, and summary-derived leads stay in that browser.
+Aqion VoiceAgent AI is a studio for assembling a client-specific voice demo without a database. You enter the client's public pages and knowledge, brand the page, and attach one [Retell](https://www.retellai.com/) agent ID per language. Callers use a phone-style panel. Transcripts, call records, and summary-derived leads stay in that browser.
 
 The server only does work the browser should not do alone: fetching public pages, extracting text from uploaded documents, creating Retell web calls, reading call analysis, and sending email when SMTP is configured.
 
@@ -83,8 +83,8 @@ flowchart TD
 1. Clone the repository and install dependencies.
 
    ```bash
-   git clone https://github.com/Jaferdecodesai/AqionVoiceAIBuilder.git
-   cd AqionVoiceAIBuilder
+   git clone https://github.com/Jaferdecodesai/AqionVoiceAgentAI.git
+   cd AqionVoiceAgentAI
    npm install
    ```
 

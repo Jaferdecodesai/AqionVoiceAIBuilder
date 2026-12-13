@@ -1,6 +1,6 @@
 ---
 name: Bug report
-about: Report something Aqion VoiceAgentBuilder does incorrectly
+about: Report something Aqion VoiceAgent AI does incorrectly
 title: ""
 labels: ""
 assignees: ""

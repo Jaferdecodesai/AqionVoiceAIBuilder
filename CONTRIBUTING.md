@@ -1,10 +1,10 @@
-# Contributing to Aqion VoiceAgentBuilder
+# Contributing to Aqion VoiceAgent AI
 
 Thanks for helping improve this studio. By participating, you agree to the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## Report a bug
 
-1. Check [open issues](https://github.com/Jaferdecodesai/AqionVoiceAIBuilder/issues) for an existing report.
+1. Check [open issues](https://github.com/Jaferdecodesai/AqionVoiceAgentAI/issues) for an existing report.
 2. Open a bug report with the [bug template](.github/ISSUE_TEMPLATE/bug_report.md).
 3. Include the Node.js version, browser, steps to reproduce, what you expected, and what happened. Screenshots of the builder or demo help when the problem is visual.
 4. Do not paste Retell API keys, Firecrawl keys, SMTP passwords, or call transcripts that contain someone else's personal data.
@@ -20,8 +20,8 @@ Open a feature request with the [feature template](.github/ISSUE_TEMPLATE/featur
 Requirements and environment variables are in the [README](README.md#local-setup). The short version:
 
 ```bash
-git clone https://github.com/Jaferdecodesai/AqionVoiceAIBuilder.git
-cd AqionVoiceAIBuilder
+git clone https://github.com/Jaferdecodesai/AqionVoiceAgentAI.git
+cd AqionVoiceAgentAI
 npm install
 cp .env.example .env.local
 npm run dev

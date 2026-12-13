@@ -121,10 +121,10 @@ export function BuilderPanel({ config, setConfig, retellKey, setRetellKey, onSav
   function saveAll() { writeSession(STORAGE_KEYS.retellKey, retellKey); onSave(); }
 
   return (
-    <aside className="builder-panel" aria-label="Aqion VoiceAgentBuilder configuration">
+    <aside className="builder-panel" aria-label="Aqion VoiceAgent AI configuration">
       <div className="builder-brand">
         <img src="/brand/aqionlabs-icon.png" alt="" />
-        <div><strong>Aqion VoiceAgentBuilder</strong><span>Client demo studio</span></div>
+        <div><strong>Aqion VoiceAgent AI</strong><span>Client demo studio</span></div>
         <span className="local-badge"><ShieldCheck size={14} /> Browser only</span>
       </div>
 
