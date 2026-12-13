@@ -2,7 +2,7 @@
 
 Prepare a client-branded AqionVOX voice demo, place a live Retell web call, and review transcripts and leads in the browser.
 
-[![License: to be added](https://img.shields.io/badge/license-to%20be%20added-lightgrey)](#license)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 ## Overview
 
@@ -175,7 +175,9 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Please follow the [Code of Conduct](CODE
 
 ## License
 
-License: to be added
+This project is licensed under the [MIT License](LICENSE). It is maintained by AqionLabs (https://aqionlabs.ai).
+
+Bundled third-party assets keep their own licenses. That includes, for example, CC BY music credits and fonts when those files are part of the tree. This repository does not bundle music or font files. Plus Jakarta Sans is loaded from Google Fonts at runtime and remains under that font’s license. npm dependencies keep the licenses recorded in `package-lock.json`.
 
 ## Credits
 
