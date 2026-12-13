@@ -1,0 +1,31 @@
+# Security policy
+
+## Reporting a vulnerability
+
+Report suspected vulnerabilities privately to **jaferm@aqionlabs.com**. Please do not open a public GitHub issue for a security report.
+
+Include:
+
+- A description of the issue and the impact you can demonstrate
+- The file, route, or step involved
+- Reproduction steps or a proof of concept that does not include live customer data
+- The commit or version you tested
+
+Do not include live Retell API keys, Firecrawl keys, SMTP passwords, or private call transcripts in the email. If a secret was exposed, say the secret type and where it appeared, not the value.
+
+The maintainer will acknowledge the report and work on a fix. There is no published response-time commitment and no bug-bounty program.
+
+## Supported versions
+
+There are no tagged releases. Security fixes land on the default branch, `main`.
+
+## Scope notes for reporters
+
+These behaviors are intentional and are not, by themselves, vulnerabilities:
+
+- Client configuration, call records, transcripts, and leads are stored in the browser (`localStorage`). The Retell API key for a session is stored in `sessionStorage` and is sent to this app's server only to call Retell.
+- Exported client JSON omits the Retell API key.
+- Source fetching rejects private and local network addresses.
+- Email delivery uses SMTP only when `SMTP_HOST` and `EMAIL_FROM` are set. Otherwise the browser opens a mail draft.
+
+A public demo that embeds a Retell secret in client code, or a deployment that exposes `.env` files, is a misconfiguration. Rotate any credential that has been committed or shipped to a browser.
