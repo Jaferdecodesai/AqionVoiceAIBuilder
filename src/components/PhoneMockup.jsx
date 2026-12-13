@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from "react";
 import { AudioWaveform, Loader2, Mic, MicOff, PhoneCall, PhoneOff, Sparkles, TriangleAlert } from "lucide-react";
-import { CALL_STATE } from "../lib/useRetellCall.js";
+import { CALL_STATE } from "../lib/voice/state.js";
 
 const duration = (seconds) => `${String(Math.floor((seconds || 0) / 60)).padStart(2, "0")}:${String((seconds || 0) % 60).padStart(2, "0")}`;
 

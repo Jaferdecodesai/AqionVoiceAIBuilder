@@ -32,6 +32,10 @@ Desktop.ini
 *.swo
 *~
 
+# Python
+__pycache__/
+*.pyc
+
 # Test and tool output
 coverage/
 playwright-report/

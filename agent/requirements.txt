@@ -1,0 +1,6 @@
+# Realtime agent. These pins do not download model weights.
+# Speech weights are fetched on first use. See requirements-models.txt for
+# Indic Parler-TTS and VoxCPM2, which are not installed in CI.
+pipecat-ai[webrtc,openai,whisper,kokoro]==1.18.0
+fastapi==0.168.0
+uvicorn==0.56.0

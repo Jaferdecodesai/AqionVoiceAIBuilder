@@ -6,7 +6,7 @@ export function MotionDecoration() { return <div className="motion-decoration" a
 
 const notes = [
   { icon: AudioLines, title: "Speak naturally", copy: "Try a real conversation with a client-trained voice agent." },
-  { icon: Languages, title: "Switch language", copy: "Each language connects to its own configured Retell agent." },
+  { icon: Languages, title: "Switch language", copy: "Each language uses its own voice profile on the open voice stack." },
   { icon: ScanText, title: "See the outcome", copy: "Transcripts and call summaries become structured leads." },
 ];
 

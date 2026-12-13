@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "license": "MIT",
-  "description": "Browser studio for preparing client-branded AqionVOX voice demos, with Retell web calls and locally stored transcripts and leads.",
+  "description": "Browser studio for preparing client-branded AqionVOX voice demos on a self-hosted Pipecat voice stack, with transcripts and leads stored in the browser.",
   "author": "Mohammed Jafer <jaferm@aqionlabs.com> (https://aqionlabs.ai)",
   "homepage": "https://aqionlabs.ai",
   "repository": {
@@ -17,7 +17,7 @@
     "voice-ai",
     "voice-agent",
     "aqionvox",
-    "retell",
+    "pipecat",
     "react",
     "vite",
     "express",
@@ -31,11 +31,18 @@
     "build": "vite build",
     "preview": "vite preview --host 0.0.0.0",
     "start": "node server/dev-server.js",
+    "test": "node --test",
+    "test:agent": "python3 -m unittest discover -s agent/tests -v",
     "deploy": "npm ci --omit=dev && npm run build"
   },
   "dependencies": {
+    "@fontsource/plus-jakarta-sans": "^5.2.5",
+    "@mozilla/readability": "^0.6.0",
+    "@pipecat-ai/client-js": "^1.9.0",
+    "@pipecat-ai/small-webrtc-transport": "^1.8.0",
     "@vitejs/plugin-react": "^5.1.1",
     "express": "^5.2.1",
+    "jsdom": "^26.1.0",
     "lucide-react": "^0.561.0",
     "mammoth": "^1.10.0",
     "multer": "^2.0.2",
@@ -43,12 +50,7 @@
     "pdf-parse": "^1.1.1",
     "react": "^19.2.3",
     "react-dom": "^19.2.3",
-    "retell-client-js-sdk": "^2.0.8",
-    "vite": "^7.3.0",
-    "ws": "^8.21.1"
-  },
-  "devDependencies": {
-    "playwright": "^1.57.0",
-    "three": "^0.182.0"
+    "turndown": "^7.2.0",
+    "vite": "^7.3.0"
   }
 }

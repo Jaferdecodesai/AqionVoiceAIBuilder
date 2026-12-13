@@ -37,12 +37,7 @@
 - **Heading Font:** Plus Jakarta Sans
 - **Body Font:** Plus Jakarta Sans
 - **Mood:** enterprise, saas, b2b, professional, indigo, modern, approachable, legible, ios dynamic type, android scaling
-- **Google Fonts:** [Plus Jakarta Sans + Plus Jakarta Sans](https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400)
-
-**CSS Import:**
-```css
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap');
-```
+- **Self-hosted font:** Plus Jakarta Sans via `@fontsource/plus-jakarta-sans` (SIL OFL-1.1). The stylesheet does not import a remote font.
 
 ### Spacing Variables
 

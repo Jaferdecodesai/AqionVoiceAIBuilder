@@ -1,10 +1,9 @@
 import React, { useMemo, useRef, useState } from "react";
 import {
-  CheckCircle2, Download, Eye, FileText, Globe2, ImagePlus, KeyRound,
+  CheckCircle2, Download, Eye, FileText, Globe2, ImagePlus,
   Link2, Loader2, MapPin, Plus, Save, ShieldCheck, Trash2, UploadCloud,
 } from "lucide-react";
 import { exportableConfig, LANGUAGES } from "../lib/builderConfig.js";
-import { STORAGE_KEYS, writeSession } from "../lib/storage.js";
 
 const SOURCE_FIELDS = [
   ["website", "Website URL", Globe2, "https://client.com"],
@@ -32,7 +31,7 @@ function toDataUrl(file) {
   });
 }
 
-export function BuilderPanel({ config, setConfig, retellKey, setRetellKey, onSave, onPreview, saved }) {
+export function BuilderPanel({ config, setConfig, onSave, onPreview, saved }) {
   const [busy, setBusy] = useState("");
   const [message, setMessage] = useState("");
   const logoInput = useRef(null);
@@ -99,7 +98,7 @@ export function BuilderPanel({ config, setConfig, retellKey, setRetellKey, onSav
   function addAgent() {
     const used = new Set(config.agents.map((item) => item.language));
     const language = LANGUAGES.find((item) => !used.has(item.code)) || LANGUAGES[0];
-    setConfig((current) => ({ ...current, agents: [...current.agents, { id: crypto.randomUUID(), language: language.code, label: language.label, agentId: "" }] }));
+    setConfig((current) => ({ ...current, agents: [...current.agents, { id: crypto.randomUUID(), language: language.code, label: language.label, voiceId: language.defaultVoiceId }] }));
   }
 
   function patchAgent(id, key, value) {
@@ -118,7 +117,19 @@ export function BuilderPanel({ config, setConfig, retellKey, setRetellKey, onSav
     link.click(); URL.revokeObjectURL(link.href);
   }
 
-  function saveAll() { writeSession(STORAGE_KEYS.retellKey, retellKey); onSave(); }
+  function saveAll() {
+    try { window.sessionStorage.removeItem("aqion_voice_builder_retell_key"); } catch { /* optional */ }
+    onSave();
+  }
+
+  function changeLanguage(agent, code) {
+    const language = LANGUAGES.find((item) => item.code === code);
+    const previous = LANGUAGES.find((item) => item.code === agent.language);
+    const voiceId = !agent.voiceId || agent.voiceId === previous?.defaultVoiceId ? language?.defaultVoiceId || "" : agent.voiceId;
+    patchAgent(agent.id, "language", code);
+    patchAgent(agent.id, "label", language?.label || code);
+    patchAgent(agent.id, "voiceId", voiceId);
+  }
 
   return (
     <aside className="builder-panel" aria-label="Aqion VoiceAgent AI configuration">
@@ -162,18 +173,24 @@ export function BuilderPanel({ config, setConfig, retellKey, setRetellKey, onSav
       </section>
 
       <section className="builder-block">
-        <div className="builder-step"><span>03</span><div><strong>Retell agents</strong><small>One agent ID for each demo language</small></div></div>
-        <label className="builder-field secret-field"><span><KeyRound size={15} />Retell API key</span><input type="password" autoComplete="off" placeholder="key_••••••••" value={retellKey} onChange={(e) => setRetellKey(e.target.value)} /><small>Held in this tab’s session only. Never included in exports.</small></label>
+        <div className="builder-step"><span>03</span><div><strong>Voice profiles</strong><small>One language and voice for each demo</small></div></div>
+        <label className="builder-field"><span>Arabic variant</span>
+          <select aria-label="Arabic variant" value={config.arabicVariant || "gulf"} onChange={(e) => setConfig((current) => ({ ...current, arabicVariant: e.target.value }))}>
+            <option value="gulf">Gulf Arabic (UAE colloquial)</option>
+            <option value="msa">Modern Standard Arabic</option>
+          </select>
+          <small>Used when a caller speaks Arabic. Gulf is colloquial UAE Arabic. MSA is formal Modern Standard Arabic.</small>
+        </label>
         <div className="agent-list">
           {config.agents.map((agent) => <div className="agent-row" key={agent.id}>
-            <select aria-label="Agent language" value={agent.language} onChange={(e) => { const lang = LANGUAGES.find((item) => item.code === e.target.value); patchAgent(agent.id, "language", e.target.value); patchAgent(agent.id, "label", lang?.label || e.target.value); }}>
+            <select aria-label="Agent language" value={agent.language} onChange={(e) => changeLanguage(agent, e.target.value)}>
               {LANGUAGES.map((language) => <option key={language.code} value={language.code}>{language.label} · {language.nativeLabel}</option>)}
             </select>
-            <input aria-label={`${agent.label} Retell agent ID`} placeholder="agent_…" value={agent.agentId} onChange={(e) => patchAgent(agent.id, "agentId", e.target.value)} />
-            <button type="button" aria-label={`Remove ${agent.label} agent`} onClick={() => removeAgent(agent.id)} disabled={config.agents.length === 1}><Trash2 size={16} /></button>
+            <input aria-label={`${agent.label} voice profile`} placeholder="Voice profile" value={agent.voiceId || ""} onChange={(e) => patchAgent(agent.id, "voiceId", e.target.value)} />
+            <button type="button" aria-label={`Remove ${agent.label} voice`} onClick={() => removeAgent(agent.id)} disabled={config.agents.length === 1}><Trash2 size={16} /></button>
           </div>)}
         </div>
-        <button className="text-button" type="button" onClick={addAgent}><Plus size={16} /> Add language agent</button>
+        <button className="text-button" type="button" onClick={addAgent}><Plus size={16} /> Add language</button>
       </section>
 
       {message && <p className="builder-message" role="status">{message}</p>}

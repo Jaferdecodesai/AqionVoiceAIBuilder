@@ -1,0 +1,7 @@
+# Optional speech models for Hindi, Malayalam, Tamil, Arabic, and Filipino.
+# Not installed by the default image or by the unit tests.
+# parler-tts 0.2.3 requires transformers 4.46.1 exactly. voxcpm accepts that pin.
+# Do not add XTTS-v2, Meta MMS, OmniVoice, F5-TTS, Higgs, Piper, Aya, Gemma, or Llama.
+parler-tts==0.2.3
+transformers==4.46.1
+voxcpm==2.0.3

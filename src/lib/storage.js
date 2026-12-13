@@ -1,6 +1,6 @@
 /**
- * Versioned browser-only storage. Retell secrets intentionally use
- * sessionStorage and are excluded from exported client configurations.
+ * Versioned browser-only storage for demo configuration, calls, and leads.
+ * Secrets stay in the server environment and are not written here.
  */
 
 const SCHEMA_VERSION = 2;
@@ -12,7 +12,6 @@ export const STORAGE_KEYS = {
   lead: "aqion_voice_builder_latest_lead",
   transcript: "aqion_voice_builder_latest_transcript",
   recipients: "aqion_voice_builder_notification_recipients",
-  retellKey: "aqion_voice_builder_retell_key",
 };
 
 function readRaw(key) {
@@ -51,12 +50,4 @@ export function removeStored(key) {
   } catch {
     // Ignore — see writeStored.
   }
-}
-
-export function readSession(key, fallback = "") {
-  try { return window.sessionStorage.getItem(key) || fallback; } catch { return fallback; }
-}
-
-export function writeSession(key, value) {
-  try { window.sessionStorage.setItem(key, String(value || "")); } catch { /* optional */ }
 }

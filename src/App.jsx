@@ -6,17 +6,22 @@ import { PhoneMockup } from "./components/PhoneMockup.jsx";
 import { LeadDashboard } from "./components/LeadDashboard.jsx";
 import { EmailRecipients } from "./components/EmailRecipients.jsx";
 import { loadConfig, saveConfig } from "./lib/builderConfig.js";
-import { STORAGE_KEYS, readSession } from "./lib/storage.js";
-import { useRetellCall } from "./lib/useRetellCall.js";
+import { useVoiceCall } from "./lib/voice/useVoiceCall.js";
 
 export default function App() {
   const [config, setConfig] = useState(loadConfig);
-  const [retellKey, setRetellKey] = useState(() => readSession(STORAGE_KEYS.retellKey, ""));
   const [selectedAgentId, setSelectedAgentId] = useState(() => config.agents[0]?.id);
   const [preview, setPreview] = useState(() => new URLSearchParams(window.location.search).get("view") === "demo");
   const [saved, setSaved] = useState(false);
   const selectedAgent = useMemo(() => config.agents.find((item) => item.id === selectedAgentId) || config.agents[0], [config.agents, selectedAgentId]);
-  const call = useRetellCall({ agent: selectedAgent, apiKey: retellKey, clientName: config.client.name });
+  const call = useVoiceCall({
+    agent: selectedAgent,
+    clientName: config.client.name,
+    tagline: config.client.tagline,
+    facts: config.research.facts,
+    knowledge: `${config.knowledge.text}\n${config.knowledge.extractedText}`,
+    arabicVariant: config.arabicVariant,
+  });
 
   useEffect(() => { if (!config.agents.some((item) => item.id === selectedAgentId)) setSelectedAgentId(config.agents[0]?.id); }, [config.agents, selectedAgentId]);
   useEffect(() => { setSaved(false); }, [config]);
@@ -24,7 +29,7 @@ export default function App() {
 
   return (
     <div className={`app-shell ${preview ? "preview-mode" : "builder-mode"}`} style={{ "--primary": config.brand.primary, "--accent": config.brand.accent, "--client-bg": config.brand.background }}>
-      {!preview && <BuilderPanel config={config} setConfig={setConfig} retellKey={retellKey} setRetellKey={setRetellKey} onSave={save} onPreview={() => { save(); setPreview(true); window.history.replaceState({}, "", "?view=demo"); }} saved={saved} />}
+      {!preview && <BuilderPanel config={config} setConfig={setConfig} onSave={save} onPreview={() => { save(); setPreview(true); window.history.replaceState({}, "", "?view=demo"); }} saved={saved} />}
       <div className="demo-canvas">
         {preview && <button className="edit-builder" type="button" onClick={() => { setPreview(false); window.history.replaceState({}, "", window.location.pathname); }}><ArrowLeft size={17} />Edit builder</button>}
         {!preview && <div className="canvas-toolbar"><span><Settings2 size={16} />Live preview</span><small>Changes appear instantly</small></div>}

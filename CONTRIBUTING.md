@@ -7,7 +7,7 @@ Thanks for helping improve this studio. By participating, you agree to the [Code
 1. Check [open issues](https://github.com/Jaferdecodesai/AqionVoiceAgentAI/issues) for an existing report.
 2. Open a bug report with the [bug template](.github/ISSUE_TEMPLATE/bug_report.md).
 3. Include the Node.js version, browser, steps to reproduce, what you expected, and what happened. Screenshots of the builder or demo help when the problem is visual.
-4. Do not paste Retell API keys, Firecrawl keys, SMTP passwords, or call transcripts that contain someone else's personal data.
+4. Do not paste `HF_TOKEN`, `AGENT_INTERNAL_SECRET`, SMTP passwords, or call transcripts that contain someone else's personal data.
 
 Security vulnerabilities are not bugs for the public tracker. Follow [SECURITY.md](SECURITY.md).
 
@@ -27,19 +27,19 @@ cp .env.example .env.local
 npm run dev
 ```
 
-Open `http://localhost:5173`. Use `npm run dev` for the Express API and the Vite app together. `npm run dev:vite` and `npm run preview` serve the client only, so research, knowledge extraction, Retell, and email routes are unavailable.
+Open `http://localhost:5173`. Use `npm run dev` for the Express API and the Vite app together. `npm run dev:vite` and `npm run preview` serve the client only, so research, knowledge extraction, voice sessions, and email routes are unavailable. A live call also needs the Python agent from `agent/`.
 
 ## Tests and lint
 
-This repository has no test script, no lint script, and no test files. `playwright` is listed in `devDependencies`, and there is no Playwright config or suite to run.
-
-Before you open a pull request, run:
+There is no separate lint script. Before you open a pull request, run:
 
 ```bash
+npm test
+npm run test:agent
 npm run build
 ```
 
-That is the check the project currently provides. Describe any manual checks you did (health endpoint, builder save, preview) in the pull request.
+`npm test` covers the public-page address guard, the six-language route table, HTML extraction, and the post-call result shape. `npm run test:agent` covers the Python route table, prompt, and analysis. Neither test downloads a speech or language model. Describe any manual checks you did in the pull request.
 
 ## Branch and pull request flow
 

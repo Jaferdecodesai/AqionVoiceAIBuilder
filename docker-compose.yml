@@ -1,0 +1,109 @@
+# Self-hosted voice demo. This file does not start by itself in CI.
+#
+#   docker compose up --build
+#
+# The agent publishes TCP 7860 for signalling and UDP 50000-50100 for media.
+# aiortc chooses ephemeral UDP ports, so that published range only helps when
+# the process actually binds inside it. Callers on another network need a
+# STUN/TURN server (coturn). Set TURN_URL, TURN_USERNAME, and TURN_PASSWORD.
+# LiveKit is not run here. It is a later scale-up path, documented in DEPLOYMENT.md.
+#
+# The default language model is Ollama. For an NVIDIA GPU, start the gpu
+# profile and point the agent at vLLM:
+#
+#   docker compose --profile gpu up --build llm-vllm
+#   LLM_BASE_URL=http://llm-vllm:8000/v1 LLM_MODEL=Qwen/Qwen3-8B docker compose up --build
+#
+# Pull the Ollama weight once: docker compose exec llm ollama pull qwen3:8b
+# A smaller Ollama option is the qwen3:4b tag. The matching Hugging Face
+# weights for vLLM are Qwen/Qwen3-4B-Instruct-2507. Those names are not the
+# same digest; set LLM_MODEL to the one you loaded.
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "5173:5173"
+    environment:
+      NODE_ENV: production
+      PORT: "5173"
+      AGENT_URL: http://agent:7860
+      AGENT_INTERNAL_SECRET: ${AGENT_INTERNAL_SECRET:-dev-internal-secret}
+      LLM_BASE_URL: ${LLM_BASE_URL:-http://llm:11434/v1}
+      LLM_MODEL: ${LLM_MODEL:-qwen3:8b}
+      LLM_ENABLE_THINKING: "false"
+      SMTP_HOST: mailpit
+      SMTP_PORT: "1025"
+      SMTP_SECURE: "false"
+      EMAIL_FROM: "AqionVOX <voice@localhost>"
+      AQION_NOTIFICATION_EMAIL: ${AQION_NOTIFICATION_EMAIL:-jaferm@aqionlabs.com}
+      STUN_URL: ${STUN_URL:-stun:stun.l.google.com:19302}
+      TURN_URL: ${TURN_URL:-}
+      TURN_USERNAME: ${TURN_USERNAME:-}
+      TURN_PASSWORD: ${TURN_PASSWORD:-}
+    depends_on:
+      - agent
+      - mailpit
+
+  agent:
+    build:
+      context: ./agent
+    ports:
+      - "7860:7860"
+      - "50000-50100:50000-50100/udp"
+    environment:
+      AGENT_PORT: "7860"
+      AGENT_INTERNAL_SECRET: ${AGENT_INTERNAL_SECRET:-dev-internal-secret}
+      WEB_INTERNAL_URL: http://web:5173
+      LLM_BASE_URL: ${LLM_BASE_URL:-http://llm:11434/v1}
+      LLM_MODEL: ${LLM_MODEL:-qwen3:8b}
+      LLM_API_KEY: ${LLM_API_KEY:-ollama}
+      LLM_ENABLE_THINKING: "false"
+      STT_WHISPER_MODEL: ${STT_WHISPER_MODEL:-large-v3-turbo}
+      STT_INDIC_MODEL_DIR: ${STT_INDIC_MODEL_DIR:-}
+      TTS_KOKORO_VOICE_EN: ${TTS_KOKORO_VOICE_EN:-af_heart}
+      TTS_PARLER_MODEL: ${TTS_PARLER_MODEL:-ai4bharat/indic-parler-tts}
+      TTS_VOXCPM_MODEL: ${TTS_VOXCPM_MODEL:-openbmb/VoxCPM2}
+      HF_TOKEN: ${HF_TOKEN:-}
+      STUN_URL: ${STUN_URL:-stun:stun.l.google.com:19302}
+      TURN_URL: ${TURN_URL:-}
+      TURN_USERNAME: ${TURN_USERNAME:-}
+      TURN_PASSWORD: ${TURN_PASSWORD:-}
+    depends_on:
+      - llm
+
+  llm:
+    image: ollama/ollama:0.40.22
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama:/root/.ollama
+
+  llm-vllm:
+    profiles: ["gpu"]
+    image: vllm/vllm-openai:v0.11.2
+    ports:
+      - "8000:8000"
+    ipc: host
+    command: ["--model", "Qwen/Qwen3-8B"]
+    volumes:
+      - huggingface:/root/.cache/huggingface
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+
+  mailpit:
+    image: axllent/mailpit:v1.35.1
+    ports:
+      - "1025:1025"
+      - "8025:8025"
+
+volumes:
+  ollama:
+  huggingface:
